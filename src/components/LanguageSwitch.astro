@@ -1,0 +1,21 @@
+---
+import { sitePath } from '../site-path';
+
+interface Props {
+  locale: 'es' | 'en';
+  label: string;
+}
+
+const { locale, label } = Astro.props;
+const languages = [
+  { locale: 'es', lang: 'es-MX', path: '/', name: 'Español' },
+  { locale: 'en', lang: 'en', path: '/en/', name: 'English' },
+] as const;
+---
+<nav class="language-switch" aria-label={label}>
+  {languages.map(({ locale: code, lang, path, name }) => (
+    <a href={sitePath(path)} lang={lang} hreflang={lang} aria-label={name} aria-current={locale === code ? 'page' : undefined}>
+      {code.toUpperCase()}
+    </a>
+  ))}
+</nav>

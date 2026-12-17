@@ -1,0 +1,102 @@
+---
+import '@fontsource-variable/montserrat/wght.css';
+import montserratLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { sitePath } from '../site-path';
+
+interface Props {
+  lang: string;
+  title: string;
+  description: string;
+  path: string;
+  alternatePath: string;
+  alternateLang: string;
+  siteName: string;
+  socialImage: string;
+  structuredData: Record<string, unknown>;
+}
+
+const { lang, title, description, path, alternatePath, alternateLang, siteName, socialImage, structuredData } = Astro.props;
+const canonical = Astro.site && new URL(path, Astro.site);
+const alternate = Astro.site && new URL(alternatePath, Astro.site);
+const defaultUrl = Astro.site && new URL(sitePath('/'), Astro.site);
+const image = Astro.site && new URL(socialImage, Astro.site);
+const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf8f3" />
+    <link rel="preload" href={montserratLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+    <script is:inline>
+      (() => {
+        const key = 'oralma-theme';
+        const preferred = window.matchMedia('(prefers-color-scheme: dark)');
+        const root = document.documentElement;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        let choice;
+
+        function readChoice() {
+          try {
+            choice = localStorage.getItem(key);
+          } catch {}
+        }
+
+        function applyTheme() {
+          const dark = choice === 'dark' || (choice !== 'light' && preferred.matches);
+          root.dataset.theme = dark ? 'dark' : 'light';
+          themeColor?.setAttribute('content', dark ? '#111e2a' : '#faf8f3');
+
+          const button = document.querySelector('[data-theme-toggle]');
+          if (button) {
+            button.setAttribute('aria-pressed', String(dark));
+            button.title = dark ? button.dataset.lightLabel : button.dataset.darkLabel;
+            button.hidden = false;
+          }
+        }
+
+        readChoice();
+        applyTheme();
+        document.addEventListener('DOMContentLoaded', applyTheme);
+        window.addEventListener('pageshow', (event) => {
+          if (!event.persisted) return;
+          readChoice();
+          applyTheme();
+        });
+        preferred.addEventListener('change', applyTheme);
+        window.addEventListener('storage', (event) => {
+          if (event.key !== key && event.key !== null) return;
+          choice = event.newValue;
+          applyTheme();
+        });
+        document.addEventListener('click', (event) => {
+          if (!event.target.closest?.('[data-theme-toggle]')) return;
+          choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem(key, choice);
+          } catch {}
+          applyTheme();
+        });
+      })();
+    </script>
+    {canonical && <link rel="canonical" href={canonical.href} />}
+    {canonical && <link rel="alternate" hreflang={lang} href={canonical.href} />}
+    {alternate && <link rel="alternate" hreflang={alternateLang} href={alternate.href} />}
+    {defaultUrl && <link rel="alternate" hreflang="x-default" href={defaultUrl.href} />}
+    <link rel="icon" type="image/webp" href={sitePath('/favicon.webp')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical.href} />}
+    {image && <meta property="og:image" content={image.href} />}
+    <script type="application/ld+json" set:html={jsonLd} is:inline></script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

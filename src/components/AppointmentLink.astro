@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'primary' | 'light' | 'small';
+}
+
+const { href, label, variant = 'primary' } = Astro.props;
+---
+<a class:list={['button', `button--${variant}`]} href={href}>
+  <Icon name="chat" />
+  {label}
+</a>

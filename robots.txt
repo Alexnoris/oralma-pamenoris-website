@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://alexnoris.github.io/oralma-pamenoris-website/sitemap-index.xml

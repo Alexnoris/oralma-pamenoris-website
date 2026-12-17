@@ -1,0 +1,13 @@
+---
+import logo from '../assets/oralma/logo-oralma.webp';
+
+interface Props {
+  href: string;
+  label: string;
+  compact?: boolean;
+}
+const { href, label, compact = false } = Astro.props;
+---
+<a class="brand" href={href}>
+  <img src={logo.src} width={compact ? 116 : 145} height={compact ? 40 : 50} alt={label} loading={compact ? 'lazy' : 'eager'} />
+</a>
