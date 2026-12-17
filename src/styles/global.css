@@ -264,8 +264,7 @@ address { font-style: normal; }
   background: var(--profile);
 }
 
-.profile-media { aspect-ratio: 1.07; border-radius: 48% 48% .95rem .95rem; }
-.profile-media img { object-position: center 39%; }
+.profile-media { aspect-ratio: 3 / 2; border-radius: 2.4rem .95rem .95rem .95rem; }
 h2 { font-size: clamp(2.45rem, 4.5vw, 4.4rem); line-height: 1.03; text-wrap: balance; }
 .profile-copy h2 { margin-top: .65rem; }
 .degree { margin-block: .85rem .55rem; font-size: .92rem; font-weight: 750; }

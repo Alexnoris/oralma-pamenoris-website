@@ -29,7 +29,7 @@ export const locales = {
     doctorTitle: `Dra. ${business.doctor}`,
     degree: 'Maestría en Prostodoncia',
     doctorText: 'La Dra. Pamela Noris Gil te atiende en Oralma. En tu consulta puedes hablar sobre lo que necesitas y conocer las opciones de tratamiento para tu sonrisa.',
-    doctorAlt: 'Retrato de la Dra. Pamela Noris Gil',
+    doctorAlt: 'La Dra. Pamela Noris Gil durante una consulta en Oralma',
     servicesTitle: 'Servicios odontológicos',
     services: [
       ['Limpieza dental', 'Retiro de placa y sarro.', 'cleaning'],
@@ -83,7 +83,7 @@ export const locales = {
     doctorTitle: `Dr. ${business.doctor}`,
     degree: 'Master’s Degree in Prosthodontics',
     doctorText: 'Dr. Pamela Noris Gil sees patients at Oralma. At your consultation, you can talk through your needs and explore treatment options for your smile.',
-    doctorAlt: 'Portrait of Dr. Pamela Noris Gil',
+    doctorAlt: 'Dr. Pamela Noris Gil during a consultation at Oralma',
     servicesTitle: 'Dental services',
     services: [
       ['Dental cleaning', 'Removal of plaque and tartar.', 'cleaning'],
